@@ -1,0 +1,590 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Developer switches (tick to turn on)"</Description>
+      <Options moHideChildren="0" />
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1</ID>
+          <Description>"Infinite coins and gems (you keep what you pay)"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF5B40]+B8]+0", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF5B40]+B8]+0", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>2</ID>
+          <Description>"Invulnerable walls"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF5A50]+B8]+0", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF5A50]+B8]+0", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>3</ID>
+          <Description>"Infinite mount stamina"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA879E0]+B8]+0", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA879E0]+B8]+0", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"Auto-build (anything you pay for builds itself)"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF47E0]+B8]+0", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF47E0]+B8]+0", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>5</ID>
+          <Description>"Auto-chop marked trees"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF9380]+B8]+1C", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CAF9380]+B8]+1C", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>6</ID>
+          <Description>"No greed from portals or waves"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA8C120]+B8]+14", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA8C120]+B8]+14", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7</ID>
+          <Description>"No upgrade cooldown (turn on BEFORE loading your save)"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA81680]+B8]+0", 1)
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+writeBytes("[[GameAssembly.dll+CA81680]+B8]+0", 0)
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>8</ID>
+          <Description>"Full bag never spills coins or gems"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1DCBF40,4C 89 44 24 18)
+GameAssembly.dll+1DCBF40:
+  db C3
+
+[DISABLE]
+GameAssembly.dll+1DCBF40:
+  db 4C 89 44 24 18
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>9</ID>
+      <Description>"Buildings and tech"</Description>
+      <Options moHideChildren="0" />
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>10</ID>
+          <Description>"Unlock stone buildings"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1BDE2C0,48 89 54 24 10)
+GameAssembly.dll+1BDE2C0:
+  db B0 01 C3
+
+[DISABLE]
+GameAssembly.dll+1BDE2C0:
+  db 48 89 54 24 10
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>11</ID>
+          <Description>"Unlock iron buildings"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1BDD7C0,48 89 54 24 10)
+GameAssembly.dll+1BDD7C0:
+  db B0 01 C3
+
+[DISABLE]
+GameAssembly.dll+1BDD7C0:
+  db 48 89 54 24 10
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"Time control (tick, then edit Time speed)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1A24C6E,F3 0F 11 80 B8 00 00 00)
+alloc(shTimeMem,$1000,GameAssembly.dll+1A24C6E)
+label(shDirector)
+label(shTimeSpeed)
+registersymbol(shDirector)
+registersymbol(shTimeSpeed)
+
+shTimeMem:
+  mov [shDirector],rax
+  movss xmm0,[rsp+7C]
+  mulss xmm0,[shTimeSpeed]
+  addss xmm0,[rax+B8]
+  movss [rax+B8],xmm0
+  jmp GameAssembly.dll+1A24C76
+
+shDirector:
+  dq 0
+shTimeSpeed:
+  dd (float)1
+
+GameAssembly.dll+1A24C6E:
+  jmp shTimeMem
+  db 90 90 90
+
+[DISABLE]
+GameAssembly.dll+1A24C6E:
+  db F3 0F 11 80 B8 00 00 00
+
+unregistersymbol(shDirector)
+unregistersymbol(shTimeSpeed)
+dealloc(shTimeMem)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>13</ID>
+          <Description>"Time speed (1 normal, 0.5 slower, 0 frozen, 2 faster)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shTimeSpeed</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"Current time of day (hours)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shDirector</Address>
+          <Offsets>
+            <Offset>B8</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>15</ID>
+          <Description>"Day starts at (hour)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shDirector</Address>
+          <Offsets>
+            <Offset>24</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>16</ID>
+          <Description>"Night starts at (hour)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shDirector</Address>
+          <Offsets>
+            <Offset>28</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>17</ID>
+      <Description>"Mount speed (tick, then switch between walk and gallop)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1DD89D7,F3 0F 10 80 70 01 00 00)
+assert(GameAssembly.dll+1DD8A94,F3 0F 10 80 74 01 00 00)
+alloc(shSpeedMem,$1000,GameAssembly.dll+1DD89D7)
+label(shSpeedRun)
+label(shMountSpeed)
+registersymbol(shMountSpeed)
+
+shSpeedMem:
+  movss xmm0,[rax+170]
+  mulss xmm0,[shMountSpeed]
+  jmp GameAssembly.dll+1DD89DF
+
+shSpeedRun:
+  movss xmm0,[rax+174]
+  mulss xmm0,[shMountSpeed]
+  jmp GameAssembly.dll+1DD8A9C
+
+shMountSpeed:
+  dd (float)2
+
+GameAssembly.dll+1DD89D7:
+  jmp shSpeedMem
+  db 90 90 90
+GameAssembly.dll+1DD8A94:
+  jmp shSpeedRun
+  db 90 90 90
+
+[DISABLE]
+GameAssembly.dll+1DD89D7:
+  db F3 0F 10 80 70 01 00 00
+GameAssembly.dll+1DD8A94:
+  db F3 0F 10 80 74 01 00 00
+
+unregistersymbol(shMountSpeed)
+dealloc(shSpeedMem)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>18</ID>
+          <Description>"Mount speed multiplier (1 normal, 2 double)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shMountSpeed</Address>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>19</ID>
+      <Description>"Player 1 hook: info and spawner (tick, then move your monarch)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+assert(GameAssembly.dll+1DDD280,44 88 4C 24 20)
+alloc(shPlayerMem,$1000,GameAssembly.dll+1DDD280)
+label(shPlayerMem_go)
+label(shSpawnFail)
+label(shSpawnDone)
+label(shSpawnPaths)
+label(shGiveCoinsDone)
+label(shGiveGemsDone)
+label(shWork)
+label(shPlayer)
+label(shSpawnIndex)
+label(shSpawnOffset)
+label(shSpawnResult)
+label(shLastSpawn)
+label(shSpawnBusy)
+label(shGiveCoins)
+label(shGiveGems)
+label(shPath0)
+label(shPath1)
+label(shPath2)
+label(shPath3)
+label(shPath4)
+label(shPath5)
+label(shPath6)
+label(shPath7)
+label(shPath8)
+label(shPath9)
+label(shPath10)
+registersymbol(shPlayer)
+registersymbol(shSpawnIndex)
+registersymbol(shSpawnOffset)
+registersymbol(shSpawnResult)
+registersymbol(shLastSpawn)
+registersymbol(shSpawnBusy)
+registersymbol(shGiveCoins)
+registersymbol(shGiveGems)
+
+shPlayerMem:
+  cmp dword ptr [rcx+2A4],0
+  jne shPlayerMem_go
+  mov [shPlayer],rcx
+  cmp dword ptr [shSpawnBusy],0
+  jne shPlayerMem_go
+  cmp dword ptr [shSpawnIndex],0
+  jne shWork
+  cmp dword ptr [shGiveCoins],0
+  jne shWork
+  cmp dword ptr [shGiveGems],0
+  je shPlayerMem_go
+shWork:
+  push rcx
+  push rdx
+  push r8
+  push r9
+  push rax
+  push r10
+  push r11
+  sub rsp,60
+  mov dword ptr [shSpawnBusy],1
+  mov eax,[shGiveCoins]
+  test eax,eax
+  je shGiveCoinsDone
+  mov dword ptr [shGiveCoins],0
+  mov rcx,[rsp+90]
+  mov rcx,[rcx+F0]
+  test rcx,rcx
+  je shGiveCoinsDone
+  mov edx,0
+  mov r8d,eax
+  xor r9d,r9d
+  call GameAssembly.dll+211A420
+shGiveCoinsDone:
+  mov eax,[shGiveGems]
+  test eax,eax
+  je shGiveGemsDone
+  mov dword ptr [shGiveGems],0
+  mov rcx,[rsp+90]
+  mov rcx,[rcx+F0]
+  test rcx,rcx
+  je shGiveGemsDone
+  mov edx,1
+  mov r8d,eax
+  xor r9d,r9d
+  call GameAssembly.dll+211A420
+shGiveGemsDone:
+  mov eax,[shSpawnIndex]
+  test eax,eax
+  je shSpawnDone
+  mov [rsp+50],eax
+  mov dword ptr [shSpawnIndex],0
+  mov rcx,[rsp+90]
+  xor edx,edx
+  call GameAssembly.dll+899B790
+  lea rcx,[rsp+30]
+  mov rdx,rax
+  xor r8d,r8d
+  call GameAssembly.dll+89CB320
+  movss xmm0,[rsp+30]
+  addss xmm0,[shSpawnOffset]
+  movss [rsp+30],xmm0
+  mov qword ptr [rsp+40],0
+  mov dword ptr [rsp+48],0
+  mov dword ptr [rsp+4C],3F800000
+  movsxd rax,dword ptr [rsp+50]
+  dec rax
+  cmp rax,#11
+  jae shSpawnDone
+  lea rcx,[shSpawnPaths]
+  mov rcx,[rcx+rax*8]
+  call GameAssembly.dll+1745510
+  mov rcx,rax
+  xor edx,edx
+  call GameAssembly.dll+8982660
+  test rax,rax
+  je shSpawnFail
+  mov rcx,rax
+  lea rdx,[rsp+30]
+  lea r8,[rsp+40]
+  xor r9d,r9d
+  call GameAssembly.dll+89B1730
+  mov [shLastSpawn],rax
+  mov dword ptr [shSpawnResult],1
+  jmp shSpawnDone
+shSpawnFail:
+  mov dword ptr [shSpawnResult],2
+shSpawnDone:
+  mov dword ptr [shSpawnBusy],0
+  add rsp,60
+  pop r11
+  pop r10
+  pop rax
+  pop r9
+  pop r8
+  pop rdx
+  pop rcx
+shPlayerMem_go:
+  mov [rsp+20],r9b
+  jmp GameAssembly.dll+1DDD285
+
+shPlayer:
+  dq 0
+shLastSpawn:
+  dq 0
+shSpawnIndex:
+  dd 0
+shSpawnResult:
+  dd 0
+shSpawnBusy:
+  dd 0
+shGiveCoins:
+  dd 0
+shGiveGems:
+  dd 0
+shSpawnOffset:
+  dd (float)3
+shSpawnPaths:
+  dq shPath0
+  dq shPath1
+  dq shPath2
+  dq shPath3
+  dq shPath4
+  dq shPath5
+  dq shPath6
+  dq shPath7
+  dq shPath8
+  dq shPath9
+  dq shPath10
+shPath0:
+  db 'prefabs/characters/hermit baker',0
+shPath1:
+  db 'prefabs/characters/hermit knight',0
+shPath2:
+  db 'prefabs/characters/hermit ballista',0
+shPath3:
+  db 'prefabs/characters/hermit horn',0
+shPath4:
+  db 'prefabs/characters/hermit horsekeeper',0
+shPath5:
+  db 'prefabs/characters/greece/hermit fire',0
+shPath6:
+  db 'prefabs/characters/egypt/hermitdemolisher',0
+shPath7:
+  db 'prefabs/characters/merchant',0
+shPath8:
+  db 'prefabs/characters/beggar',0
+shPath9:
+  db 'prefabs/buildings and interactive/tower baker',0
+shPath10:
+  db 'prefabs/buildings and interactive/hermit house baker',0
+
+GameAssembly.dll+1DDD280:
+  jmp shPlayerMem
+
+[DISABLE]
+GameAssembly.dll+1DDD280:
+  db 44 88 4C 24 20
+
+unregistersymbol(shPlayer)
+unregistersymbol(shSpawnIndex)
+unregistersymbol(shSpawnOffset)
+unregistersymbol(shSpawnResult)
+unregistersymbol(shLastSpawn)
+unregistersymbol(shSpawnBusy)
+unregistersymbol(shGiveCoins)
+unregistersymbol(shGiveGems)
+dealloc(shPlayerMem)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>20</ID>
+          <Description>"Coin bag capacity (meaning not confirmed yet)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>shPlayer</Address>
+          <Offsets>
+            <Offset>54</Offset>
+            <Offset>F0</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>21</ID>
+          <Description>"Give coins (type an amount; resets to 0 once given)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>shGiveCoins</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>22</ID>
+          <Description>"Give gems (type an amount; resets to 0 once given)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>shGiveGems</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>23</ID>
+          <Description>"SPAWN (pick from the list; resets to Idle once spawned)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>shSpawnIndex</Address>
+          <DropDownList DisplayValueAsItem="1">0:Idle
+1:Hermit: Baker
+2:Hermit: Knight
+3:Hermit: Ballista
+4:Hermit: Horn
+5:Hermit: Horsekeeper
+6:Hermit: Fire
+7:Hermit: Demolisher
+8:Merchant
+9:Vagrant
+10:Building: Baker tower
+11:Building: Baker hermit house
+</DropDownList>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24</ID>
+          <Description>"Spawn distance (negative = left of you)"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>shSpawnOffset</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>25</ID>
+          <Description>"Last spawn result"</Description>
+          <ShowAsSigned>1</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>shSpawnResult</Address>
+          <DropDownList DisplayValueAsItem="1">0:Nothing yet
+1:Spawned
+2:Not found (load failed)
+</DropDownList>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols />
+  <Comments>Kingdom Two Crowns. Made for the Unity 6 build whose GameAssembly.dll is 225,393,152 bytes. After a game update, code scripts refuse to turn on, but the developer switches have no such check, so rebuild the table first.</Comments>
+</CheatTable>

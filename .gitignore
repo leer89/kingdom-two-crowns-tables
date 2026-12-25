@@ -1,0 +1,15 @@
+# Game files and generated dumps: don't share these
+GameAssembly.dll
+global-metadata.dat
+*.assets
+*.resS
+globalgamemanagers
+dump.cs
+il2cpp.h
+script.json
+stringliteral.json
+*.zip
+
+# Python
+__pycache__/
+*.pyc
